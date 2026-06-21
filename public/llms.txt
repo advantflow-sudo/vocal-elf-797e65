@@ -1,0 +1,26 @@
+# Barber Smart Official
+
+> Premium celebrity barber based in London — specialising in African, Caribbean and European hair. Trusted by footballers, artists and VIPs worldwide.
+
+Barber Smart Official offers precision cuts, fades, line-ups and full celebrity grooming packages, delivered in-chair and via the CutRun mobile booking platform across the UK. The site lets clients book appointments, browse the portfolio, shop products, read the journal, enrol in masterclasses and apply to join the recruiting roster.
+
+## Pages
+
+- [Home](/): Overview of services, signature work and the booking call-to-action.
+- [Booking](/booking): Choose a service, date and time slot to book an appointment.
+- [Booking status](/booking/status): Check the status of an existing booking using your phone number.
+- [Gallery](/gallery): Portfolio of fades, line-ups, locs and celebrity finishes.
+- [Shop](/shop): Signature grooming products used at the chair.
+- [Masterclasses](/masterclasses): Training programmes for aspiring and working barbers.
+- [Journal](/journal): Articles on hair care, fades and life in a celebrity chair.
+- [Recruiting](/recruiting): Apply to join the worldwide barber and driver roster.
+- [CutRun](/cutrun): Mobile barber driver booking platform — UK-wide.
+- [Become a CutRun driver](/cutrun/become-driver): Onboarding for mobile barber drivers.
+- [Install app](/install): Add Barber Smart Official to your home screen as a PWA.
+- [Terms](/terms): Terms and conditions, including 24-hour cancellation policy.
+
+## Optional
+
+- [Journal — 4C hair care essentials](/journal/4c-hair-care-essentials)
+- [Journal — Anatomy of a perfect fade](/journal/the-anatomy-of-a-perfect-fade)
+- [Journal — Day in the life of a celebrity chair](/journal/day-in-the-life-celebrity-chair)

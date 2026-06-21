@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Shared sticky-navbar height. Used by every page to offset top content
+       so the fixed Navbar never overlaps. Updated responsively below. */
+    --nav-h: 72px;
+
+    --background: 0 0% 3%;
+    --foreground: 40 20% 92%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 42 78% 50%;
+    --primary-foreground: 0 0% 3%;
+
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 40 20% 92%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 40 8% 55%;
+
+    --accent: 42 78% 50%;
+    --accent-foreground: 0 0% 3%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 15% 16%;
+    --input: 0 0% 14%;
+    --ring: 42 78% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gold: 42 78% 50%;
+    --gold-light: 42 90% 68%;
+    --gold-dark: 42 74% 36%;
+    --cream: 40 20% 92%;
+    --charcoal: 0 0% 9%;
+    --jet: 0 0% 5%;
+    
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(42 78% 50%), hsl(42 90% 68%));
+    --gradient-gold-subtle: linear-gradient(135deg, hsl(42 78% 50% / 0.1), hsl(42 90% 68% / 0.05));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 3%), hsl(0 0% 7%));
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(0 0% 3% / 0.85) 100%);
+    
+    /* Shadows */
+    --shadow-gold: 0 8px 40px -8px hsl(42 78% 50% / 0.35);
+    --shadow-lg: 0 25px 60px -15px hsl(0 0% 0% / 0.6);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-card-hover: 0 12px 40px -8px hsl(0 0% 0% / 0.4);
+    
+    /* Fonts */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .light {
+    --background: 38 25% 97%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 42 74% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 18% 93%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 38 12% 89%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 42 74% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 16% 84%;
+    --input: 38 12% 89%;
+    --ring: 42 74% 40%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --gold: 42 74% 40%;
+    --gold-light: 42 85% 55%;
+    --gold-dark: 42 74% 28%;
+    --cream: 38 25% 97%;
+    --charcoal: 0 0% 18%;
+    --jet: 0 0% 96%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(42 74% 40%), hsl(42 85% 55%));
+    --gradient-gold-subtle: linear-gradient(135deg, hsl(42 74% 40% / 0.08), hsl(42 85% 55% / 0.04));
+    --gradient-dark: linear-gradient(180deg, hsl(38 25% 97%), hsl(38 18% 93%));
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(38 25% 97% / 0.85) 100%);
+    --shadow-gold: 0 8px 40px -8px hsl(42 74% 40% / 0.25);
+    --shadow-lg: 0 25px 60px -15px hsl(0 0% 0% / 0.12);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.06);
+    --shadow-card-hover: 0 12px 40px -8px hsl(0 0% 0% / 0.1);
+  }
+
+  .dark {
+    --background: 0 0% 3%;
+    --foreground: 40 20% 92%;
+    --card: 0 0% 6%;
+    --card-foreground: 40 20% 92%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 42 78% 50%;
+    --primary-foreground: 0 0% 3%;
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 40 8% 55%;
+    --accent: 42 78% 50%;
+    --accent-foreground: 0 0% 3%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 40 15% 16%;
+    --input: 0 0% 14%;
+    --ring: 42 78% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Responsive sticky-nav offset. Single source of truth used by every page. */
+@media (min-width: 768px) {
+  :root { --nav-h: 80px; }
+}
+@media (min-width: 1280px) {
+  :root { --nav-h: 88px; }
+}
+
+/* Utility: pad top of any container by the nav height. Applied to every
+   page that mounts <Navbar /> so content never sits underneath it. */
+.pt-nav { padding-top: var(--nav-h); }
+.scroll-mt-nav { scroll-margin-top: var(--nav-h); }
+
+/* Any anchored section (e.g. /#services, /#about) auto-offsets for the
+   fixed navbar so deep links never land underneath it. */
+section[id] { scroll-margin-top: var(--nav-h); }
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1 { line-height: 1.05; }
+  h2 { line-height: 1.1; }
+  h3, h4 { line-height: 1.2; }
+  p { line-height: 1.65; text-wrap: pretty; }
+
+  /* Visible, consistent focus ring across the app */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Prevent iOS auto-zoom on small inputs */
+  @media (max-width: 640px) {
+    input, select, textarea { font-size: 16px; }
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .bg-gradient-gold-subtle {
+    background: var(--gradient-gold-subtle);
+  }
+
+  .bg-gradient-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  /* Section divider */
+  .section-divider {
+    @apply w-16 h-0.5 mx-auto;
+    background: var(--gradient-gold);
+  }
+
+  /* Premium button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-gradient-gold text-primary-foreground font-body text-sm font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-gold;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-primary text-primary font-body text-sm font-semibold tracking-wider uppercase transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+  }
+
+  /* Professional card */
+  .card-premium {
+    @apply bg-card border border-border shadow-card transition-all duration-500;
+    border-radius: var(--radius);
+  }
+
+  .card-premium:hover {
+    @apply shadow-card-hover border-primary/30;
+    transform: translateY(-4px);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--gold) / 0) 0%,
+    hsl(var(--gold) / 0.3) 50%,
+    hsl(var(--gold) / 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Noise texture overlay for depth */
+.noise-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Flashing red border for new booking alerts */
+@keyframes border-flash {
+  0%, 100% { opacity: 1; border-color: hsl(var(--destructive)); }
+  50% { opacity: 0.3; border-color: hsl(var(--destructive) / 0.3); }
+}
+
+.animate-border-flash {
+  animation: border-flash 0.8s ease-in-out infinite;
+}

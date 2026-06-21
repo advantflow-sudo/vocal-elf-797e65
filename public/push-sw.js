@@ -1,0 +1,46 @@
+// Push notification event handler for service worker
+self.addEventListener("push", (event) => {
+  if (!event.data) return;
+
+  try {
+    const data = event.data.json();
+    const title = data.title || "BarberSmart";
+    const options = {
+      body: data.body || "You have a new notification",
+      icon: data.icon || "/pwa-192x192.png",
+      badge: data.badge || "/pwa-192x192.png",
+      vibrate: [200, 100, 200],
+      data: { url: data.url || "/" },
+      actions: [
+        { action: "open", title: "View" },
+        { action: "dismiss", title: "Dismiss" },
+      ],
+    };
+
+    event.waitUntil(self.registration.showNotification(title, options));
+  } catch (e) {
+    console.error("Push event error:", e);
+  }
+});
+
+// Handle notification click
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+
+  if (event.action === "dismiss") return;
+
+  const url = event.notification.data?.url || "/";
+
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url.includes(url) && "focus" in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(url);
+      }
+    })
+  );
+});

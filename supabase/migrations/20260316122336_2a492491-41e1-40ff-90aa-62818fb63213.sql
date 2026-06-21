@@ -1,0 +1,1 @@
+ALTER TABLE public.clients ADD COLUMN block_reason text DEFAULT NULL;
